@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
+  "name": "claude-tldr",
+  "description": "/tldr: re-tell the last reply big picture first.",
+  "owner": {
+    "name": "Dennis Lysenko",
+    "url": "https://github.com/dennislysenko"
+  },
+  "plugins": [
+    {
+      "name": "tldr",
+      "description": "Re-tells the previous reply top-down: where we are, what we learned, what changes, what's needed from you.",
+      "source": "./",
+      "category": "productivity",
+      "license": "MIT",
+      "homepage": "https://github.com/dennislysenko/claude-tldr"
+    }
+  ]
+}

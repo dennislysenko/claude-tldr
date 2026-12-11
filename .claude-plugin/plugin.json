@@ -1,0 +1,13 @@
+{
+  "name": "tldr",
+  "version": "1.0.0",
+  "description": "Re-tells the previous reply top-down: where we are, what we learned, what changes, what's needed from you, then a pointer to the details.",
+  "author": {
+    "name": "Dennis Lysenko",
+    "url": "https://github.com/dennislysenko"
+  },
+  "homepage": "https://github.com/dennislysenko/claude-tldr",
+  "repository": "https://github.com/dennislysenko/claude-tldr",
+  "license": "MIT",
+  "keywords": ["tldr", "summary", "skills", "productivity"]
+}

@@ -1,26 +1,45 @@
-# /tldr: a Claude Code skill that re-tells the last reply big picture first
+# /tldr: a Claude Code and Codex skill that re-tells the last reply big picture first
 
 Your agent did the work, and the answer is buried in row 11 of a 9-column table. Type `/tldr`.
-Claude re-tells the same reply top-down: where we are, what we learned, what changes, and what it
+The agent re-tells the same reply top-down: where we are, what we learned, what changes, and what it
 needs from you. Then it points back to the details instead of repeating them.
 
 ## Install
 
-One line:
+### Claude Code (plugin)
 
-```bash
-mkdir -p ~/.claude/skills/tldr && curl -fsSL https://raw.githubusercontent.com/dennislysenko/claude-tldr/main/tldr/SKILL.md -o ~/.claude/skills/tldr/SKILL.md
+In Claude Code:
+
+```
+/plugin marketplace add dennislysenko/claude-tldr
+/plugin install tldr@claude-tldr
 ```
 
-Or with git:
+On Claude Code 2.1.275 or later, one line does both: `/plugin install tldr --marketplace dennislysenko/claude-tldr`.
+
+As a plugin, the skill is namespaced: type `/tldr:tldr`, or just say "tldr" or "zoom out".
+
+### Claude Code (plain skill, for a bare `/tldr`)
 
 ```bash
-git clone https://github.com/dennislysenko/claude-tldr.git
-cp -r claude-tldr/tldr ~/.claude/skills/
+mkdir -p ~/.claude/skills/tldr && curl -fsSL https://raw.githubusercontent.com/dennislysenko/claude-tldr/main/skills/tldr/SKILL.md -o ~/.claude/skills/tldr/SKILL.md
 ```
 
-For one project only, put it in `.claude/skills/tldr/` inside that repo. Restart Claude Code (or
-start a new session) so it picks the skill up.
+For one project only, put it in `.claude/skills/tldr/` inside that repo instead. Start a new
+session so Claude Code picks it up.
+
+### Codex
+
+```bash
+codex plugin marketplace add dennislysenko/claude-tldr
+codex plugin add tldr@claude-tldr
+```
+
+Or copy the skill by hand:
+
+```bash
+mkdir -p ~/.codex/skills/tldr && curl -fsSL https://raw.githubusercontent.com/dennislysenko/claude-tldr/main/skills/tldr/SKILL.md -o ~/.codex/skills/tldr/SKILL.md
+```
 
 ## Usage
 
@@ -30,7 +49,7 @@ After any reply that left you lost in the details:
 /tldr
 ```
 
-Plain language works too. Claude loads the skill when you say things like "zoom out", "what's the
+Plain language works too. The agent loads the skill when you say things like "zoom out", "what's the
 big picture here", "walk me through this from the high level first", or "I'm lost in the details".
 
 It doesn't redo the work or fetch anything new. It re-tells what was already said, in this order,
